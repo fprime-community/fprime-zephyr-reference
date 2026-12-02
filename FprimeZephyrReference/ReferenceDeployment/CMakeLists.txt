@@ -12,6 +12,8 @@
 ###
 
 add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Top/")
+# The topology passes Svc::IGNORE_OMIT_LIST to setPacketList, so omitted channels take no TlmPacketizer slot
+set(FPRIME_TLM_PACKETIZER_OMIT_LIST OFF)
 if (FPRIME_PLATFORM STREQUAL "Zephyr")
    register_fprime_zephyr_deployment(
             ${FPRIME_CURRENT_MODULE}

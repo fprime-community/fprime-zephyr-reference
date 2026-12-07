@@ -52,7 +52,8 @@ namespace Components {
 
   void FatalHandler::FatalReceive_handler(
             const FwIndexType portNum,
-            FwEventIdType Id) {
+            FwEventIdType Id,
+            const Fw::LogBuffer& args) {
         Fw::Logger::log("FATAL %" PRI_FwEventIdType "handled.\n",Id);
         Os::Task::delay(Fw::TimeInterval(0, 100000)); // Delay to allow log to be processed
         this->reboot(); // Reboot the system
